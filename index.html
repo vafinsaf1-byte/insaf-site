@@ -258,10 +258,11 @@
       .hero h1 {
         font-family: "Unbounded", sans-serif;
         font-weight: 900;
-        font-size: clamp(38px, 6vw, 68px);
+        font-size: clamp(30px, 8vw, 68px);
         line-height: 1.06;
         letter-spacing: -.01em;
         margin-bottom: 26px;
+        overflow-wrap: break-word;
       }
       .hero h1 .grad {
         background: var(--grad);
@@ -776,7 +777,8 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 1020px) {
-        .hero__grid { grid-template-columns: 1fr; gap: 44px; }
+        .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+        .hero__grid > * { min-width: 0; }
         .hero__photo-card { justify-self: start; width: min(300px, 80%); }
         .dir-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 26px; }
         .projects { grid-template-columns: 1fr 1fr; }
@@ -811,6 +813,16 @@
         .hero__photo-tag { left: 8px; }
         .container { padding: 0 18px; }
         .nav__inner { padding: 0 18px; }
+        .tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          margin: 0 -18px;
+          padding: 0 18px 8px;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { flex: 0 0 auto; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
@@ -899,13 +911,15 @@
               <h2 class="sec-title">Направления</h2>
               <span class="sec-line"></span>
             </div>
-            <p class="sec-sub reveal">Четыре работы, которые на самом деле одна: довести проект от идеи до денег и работающей эксплуатации.</p>
+            <p class="sec-sub reveal">Шесть работ, которые на самом деле одна: довести проект от идеи до денег и работающей эксплуатации.</p>
 
             <div class="tabs reveal" role="tablist" aria-label="Направления работы">
               <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="t1">Проектный офис</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2">Пресейл и внедрение IoT</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3">Продукт «Сказано»</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-tab="t4">Данные с объектов</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="t5">Автоматизация процессов</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="t6">CRM</button>
             </div>
 
             <div class="tab-panel is-active" id="t1" role="tabpanel">
@@ -964,6 +978,36 @@
                   <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Метрики, которые считает собственник, а не ИТ-отдел</span></div>
                   <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Экономика внедрения до старта: затраты, экономия, окупаемость</span></div>
                   <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Опора на 11 лет в реальном производстве — знаю, как это выглядит «в железе»</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="t5" role="tabpanel">
+              <div class="dir-card">
+                <div>
+                  <h3 class="dir-card__title">Ручную работу — в процесс, процесс — в результат</h3>
+                  <p class="dir-card__text">Автоматизация операционных процессов: заявки, заказы, согласования, отчётность, обмен данными между системами. Сначала <b>карта процесса и узкие места</b>, потом автоматизация — чтобы не оцифровать хаос.</p>
+                  <p class="dir-card__text">Регламент, который выполняется сам: <b>система подсказывает шаг, а не человек помнит его из чата</b>. Часы рутины и ошибки вниз, управляемость вверх.</p>
+                </div>
+                <div class="dir-facts">
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Порядок: обследование процесса → узкие места → автоматизация → контроль эффекта</span></div>
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Интеграции между системами вместо «двух параллельных табличек»</span></div>
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Метрика эффекта до старта: часы, ошибки, скорость цикла</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="t6" role="tabpanel">
+              <div class="dir-card">
+                <div>
+                  <h3 class="dir-card__title">CRM, которая двигает сделку, а не хранит номера</h3>
+                  <p class="dir-card__text">Внедрение и настройка CRM: воронки и стадии под реальный процесс продаж, автоматизации и напоминания, отчётность по сделкам. <b>Ежедневно работаю в CRM как пользователь</b> — знаю, где она помогает, а где мешает жить.</p>
+                  <p class="dir-card__text">Связка CRM с проектами и задачами: <b>сделка не теряется между чатом, почтой и таблицей</b>, а у каждого проекта есть следующий шаг и срок.</p>
+                </div>
+                <div class="dir-facts">
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Воронка и стадии под процесс продаж, а не под чужой шаблон</span></div>
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Автоматизации: напоминания, задачи, заметки по сделке без забытых хвостов</span></div>
+                  <div class="dir-fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Отчётность собственнику: воронка, конверсия, деньги — в одном месте</span></div>
                 </div>
               </div>
             </div>

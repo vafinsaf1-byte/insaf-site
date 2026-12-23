@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://vafinsaf.ru/</loc>
+    <loc>https://www.vafinsaf.ru/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://vafinsaf.ru/tz-kp/</loc>
+    <loc>https://www.vafinsaf.ru/tz-kp/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://vafinsaf.ru/cases/</loc>
+    <loc>https://www.vafinsaf.ru/cases/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://vafinsaf.ru/cases/crm-transport/</loc>
+    <loc>https://www.vafinsaf.ru/cases/crm-transport/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://vafinsaf.ru/cases/razbor-midio-zhkh/</loc>
+    <loc>https://www.vafinsaf.ru/cases/razbor-midio-zhkh/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кейсы: реализованные проекты, пилоты и примеры работ</title>
+    <meta name="description" content="CRM для транспортной компании в эксплуатации, «Сказано», ИИ-ассистент тренера, разбор закупки с черновиком КП. На каждой карточке — метка типа." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://vafinsaf.ru/cases/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "Кейсы и примеры работ",
+            "url": "https://vafinsaf.ru/cases/",
+            "isPartOf": { "@type": "WebSite", "url": "https://vafinsaf.ru/", "name": "Инсаф Вафин" },
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "CRM транспортного предприятия", "url": "https://vafinsaf.ru/cases/crm-transport/" },
+                { "@type": "ListItem", "position": 2, "name": "Разбор закупки АИС «МИДИО ЖКХ»", "url": "https://vafinsaf.ru/cases/razbor-midio-zhkh/" },
+                { "@type": "ListItem", "position": 3, "name": "«Сказано»" },
+                { "@type": "ListItem", "position": 4, "name": "ИИ-ассистент тренера" },
+                { "@type": "ListItem", "position": 5, "name": "Консалтинг для собственника" },
+                { "@type": "ListItem", "position": 6, "name": "Автомойка без кассира" },
+                { "@type": "ListItem", "position": 7, "name": "Мониторинг пациентов" }
+              ]
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vafinsaf.ru/" },
+              { "@type": "ListItem", "position": 2, "name": "Кейсы", "item": "https://vafinsaf.ru/cases/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vafinsaf.ru/cases/" />
+    <meta property="og:title" content="Кейсы: реализованные проекты, пилоты и примеры работ" />
+    <meta property="og:description" content="CRM для транспортной компании в эксплуатации, «Сказано», ИИ-ассистент тренера, разбор закупки с черновиком КП. На каждой карточке — метка типа." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Кейсы</span></div>
+            <h1>Кейсы и примеры работ</h1>
+            <p class="page-hero__lead">На каждой карточке стоит метка: реализованный проект, пилот, пример работы, продукт, концепция или проект в работе.</p>
+          </div>
+        </section>
+
+        <!-- ============ КАРТОЧКИ ============ -->
+        <section>
+          <div class="container">
+            <div class="projects">
+              <a class="project reveal" style="--d:.05s" href="/cases/crm-transport/">
+                <span class="project__tag">Реализованный проект</span>
+                <h3>CRM транспортного предприятия <span class="arrow">↗</span></h3>
+                <p>Диспетчер видит заявки, выезды и часы техники в одном окне.</p>
+              </a>
+              <a class="project reveal" style="--d:.1s" href="/cases/razbor-midio-zhkh/">
+                <span class="project__tag">Пример работы</span>
+                <h3>Разбор закупки АИС «МИДИО ЖКХ» <span class="arrow">↗</span></h3>
+                <p>Тендерный специалист видит требования с цитатами, ловушки и черновик КП.</p>
+              </a>
+              <div class="project reveal" style="--d:.15s">
+                <span class="project__tag">Продукт</span>
+                <h3>«Сказано»</h3>
+                <p>Управляющий видит долю соблюдения стандарта по точкам и сменам.</p>
+              </div>
+              <div class="project reveal" style="--d:.2s">
+                <span class="project__tag">Пилот</span>
+                <h3>ИИ-ассистент тренера</h3>
+                <p>Тренер утром получает сводку по группе с флагами.</p>
+              </div>
+              <div class="project reveal" style="--d:.25s">
+                <span class="project__tag">Реализованный проект</span>
+                <h3>Консалтинг для собственника</h3>
+                <p>Собственник получает разбор продаж, склада и логистики и карточки проектов.</p>
+              </div>
+              <div class="project reveal" style="--d:.3s">
+                <span class="project__tag">Концепция</span>
+                <h3>Автомойка без кассира</h3>
+                <p>Владелец видит расчёт автомойки без кассира.</p>
+              </div>
+              <div class="project reveal" style="--d:.35s">
+                <span class="project__tag">Проект в работе</span>
+                <h3>Мониторинг пациентов</h3>
+                <p>Старшая медсестра видит тревоги и перемещения пациентов на посту.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ РЕШЕНИЯ ДЛЯ ТИПОВЫХ ЗАДАЧ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Решения для типовых задач</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="table-wrap reveal">
+              <table class="data">
+                <thead>
+                  <tr><th>Задача</th><th>Что делаю</th><th>Результат</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ответ на закупку за 4 дня</td><td>Разбор ТЗ и черновик КП</td><td>Ответ можно собрать к следующему рабочему дню</td></tr>
+                  <tr><td>Заявки и выезды живут в чатах</td><td>CRM с выездами и зарплатой по ставкам</td><td>Заявки, выезды и часы техники в одном окне</td></tr>
+                  <tr><td>Стандарт обслуживания проверяют разово</td><td>«Сказано»</td><td>Доля соблюдения по точкам и сменам</td></tr>
+                  <tr><td>Данные тренировок в разных местах</td><td>Утренняя сводка тренеру</td><td>Одна картина по группе с флагами</td></tr>
+                  <tr><td>Ручная отчётность</td><td>Автоматизация процесса с метрикой эффекта</td><td>Метрика эффекта до старта и после запуска</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="details-box reveal">
+              <summary>Как читать метки</summary>
+              <div class="details-box__body">
+                <ul>
+                  <li><b>Реализованный проект</b> — система работает и используется.</li>
+                  <li><b>Пилот</b> — работает на ограниченной группе, критерий успеха ещё не закрыт.</li>
+                  <li><b>Пример работы</b> — разбор или документ по реальным материалам.</li>
+                  <li><b>Продукт</b> — собственный продукт с повторяемой поставкой.</li>
+                  <li><b>Концепция</b> — расчёт или проект, проверенный на бумаге, без внедрения.</li>
+                  <li><b>Проект в работе</b> — запущено частично, развитие идёт.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Не нашли свою задачу — опишите её в одну строку</h2>
+                <p>Отвечу, что получится автоматизировать и с чего начать.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20задача%20в%20одну%20строку%3A%20" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

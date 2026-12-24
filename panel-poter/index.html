@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель потерь на 28 дней — бесплатный Excel-инструмент для собственника</title>
+    <meta name="description" content="Ведите 4 недели свои цифры — панель посчитает потери в рублях: потерянные заявки, рутина, простои, брак. Покажет вердикт и топ-3 утечки. XLSX без макросов, Excel и LibreOffice. Бесплатно." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/panel-poter/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Панель потерь на 28 дней",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Microsoft Excel, LibreOffice Calc",
+            "url": "https://www.vafinsaf.ru/panel-poter/",
+            "author": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+            "description": "Excel-инструмент диагностики: 4 недели ввода данных — потери в рублях, вердикт и топ-3 утечки на дашборде."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Сколько это стоит?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Бесплатно: скачайте файл и пользуйтесь. Платными могут быть только услуги поверх — разбор вашей заполненной панели или аудит процесса." }
+              },
+              {
+                "@type": "Question",
+                "name": "Что нужно, чтобы начать?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Excel 2016+ или LibreOffice Calc. Внести настройки (ставка часа, средний чек) и вести журнал потерь 28 дней — по 5–10 минут в день." }
+              },
+              {
+                "@type": "Question",
+                "name": "Панель заменяет аудит?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Нет. Панель — диагностика по вашим цифрам: показывает направление и масштаб потерь. Аудит проверяет данные, процессы и даёт ТЗ на автоматизацию — это другая глубина." }
+              },
+              {
+                "@type": "Question",
+                "name": "Что с моими данными?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Файл остаётся у вас, ничего не отправляется. Показывать панель кому-то — только ваше решение." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/panel-poter/" />
+    <meta property="og:title" content="Панель потерь на 28 дней — бесплатный Excel-инструмент" />
+    <meta property="og:description" content="Ведите 4 недели цифры — панель посчитает потери в рублях и покажет топ-3 утечки. XLSX без макросов. Бесплатно." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Панель потерь</span></div>
+            <span class="badge">Бесплатный инструмент</span>
+            <h1>Панель потерь на 28 дней: внесите свои цифры — увидите, сколько теряете и в чём.</h1>
+            <p class="page-hero__lead">Excel-файл без макросов: журнал потерь, 4 недели данных — и дашборд, который сам считает потери в рублях, даёт вердикт и топ-3 утечки. Никаких регистраций: скачайте и пользуйтесь.</p>
+            <div class="actions reveal" style="--d:.1s">
+              <a class="btn btn--grad" href="/files/panel-poter-28.xlsx" download>Скачать панель (XLSX, 24 КБ)</a>
+              <a class="btn btn--ghost" href="#razbor">Хочу разбор моей панели</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ КАК РАБОТАЕТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Как это работает</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="steps">
+              <div class="step reveal" style="--d:.05s">
+                <span class="step__n">01</span>
+                <h3>Заведите настройки</h3>
+                <p>Ставка часа и средний чек — два числа, чтобы панель считала потери в рублях, а не в абстракциях.</p>
+              </div>
+              <div class="step reveal" style="--d:.15s">
+                <span class="step__n">02</span>
+                <h3>Ведите 4 недели</h3>
+                <p>5–10 минут в день: каждая потеря в журнал (заявка, брак, простой, рутина) и цифры недели в таблицу.</p>
+              </div>
+              <div class="step reveal" style="--d:.25s">
+                <span class="step__n">03</span>
+                <h3>Откройте дашборд</h3>
+                <p>Потери в ₽ за 28 дней и в годовом темпе, доля выручки, вердикт и топ-3 утечки — автоматически.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ВНУТРИ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Что внутри файла</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <span class="doc__n">01</span>
+                <div><h3>Журнал потерь</h3><p>Каждый случай: дата, тип, сумма — или только часы, рубль посчитается сам по вашей ставке.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <span class="doc__n">02</span>
+                <div><h3>Данные недели</h3><p>Выручка, заявки пришло/обработано, часы рутины, простои, брак — 7 колонок ввода раз в неделю.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <span class="doc__n">03</span>
+                <div><h3>Дашборд</h3><p>Потери по каналам, итог за 28 дней, годовой темп, доля выручки, вердикт и топ-3 утечки. Печатается в один лист.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.2s">
+                <span class="doc__n">04</span>
+                <div><h3>Чек-лист самодиагностики</h3><p>25 вопросов по 5 местам потерь: база, продажи, процессы, рутина, деньги. Счёт и вердикт.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.25s">
+                <span class="doc__n">05</span>
+                <div><h3>Калькулятор бездействия</h3><p>Сколько стоит ждать ещё квартал, не чиня найденное, — против стоимости работ.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.3s">
+                <span class="doc__n">06</span>
+                <div><h3>Демо-данные внутри</h3><p>Файл приходит с заполненным примером «Демо-кофе»: видите, как выглядит результат, до ввода своих цифр.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ КАК ВЫГЛЯДИТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Как выглядит дашборд</h2>
+              <span class="sec-line"></span>
+            </div>
+            <p class="sec-sub reveal">Демо-данные «Демо-кофе», 28 дней: панель нашла 248 520 ₽ потерь — 27,9% выручки. Первый кандидат — потерянные заявки.</p>
+            <figure class="reveal" style="margin:0;">
+              <img src="/assets/img/panel-dashboard.png" alt="Дашборд панели потерь: потери 248 520 ₽ за 28 дней, 27,9% выручки, вердикт «аудит нужен», топ-3 утечки" loading="lazy" style="width:100%; border:1px solid var(--border); border-radius:14px;" />
+              <figcaption style="color:var(--dim); font-size:13px; margin-top:8px;">Дашборд — главный экран панели. Все цифры пересчитываются при вводе ваших данных.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============ ДЛЯ КОГО ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Для кого</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Малый бизнес и сети точек: розница, общепит, АЗС, аптеки, автосервисы, производство, склады.</li>
+              <li>Собственник или управляющий, который подозревает утечки, но не видит их в цифрах.</li>
+              <li>Команда, которая собирается к автоматизации и хочет начать с честной картины «как есть».</li>
+            </ul>
+            <p class="note-line reveal">Не подойдёт, если учёт полностью живёт в 1С/ERP и вас всё устраивает — панель для поиска потерь, а не для отчётности.</p>
+          </div>
+        </section>
+
+        <!-- ============ ЧЕСТНО ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">05</span>
+              <h2 class="sec-title">Честно о границах</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Панель — диагностика по вашим цифрам, а не аудит: точность зависит от того, что вы вносите.</li>
+              <li>Потерянная заявка считается по среднему чеку — это оценка сверху, не бухгалтерия.</li>
+              <li>Файл не отправляет данные никуда и не требует интернета: всё остаётся у вас.</li>
+              <li>Если картина окажется болезненной — приходите на разбор или аудит, но решение ваше.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">06</span>
+              <h2 class="sec-title">Вопросы и ответы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>Сколько это стоит?</summary>
+                <p>Бесплатно: скачайте файл и пользуйтесь. Платными могут быть только услуги поверх — разбор вашей заполненной панели или аудит процесса.</p>
+              </details>
+              <details>
+                <summary>Что нужно, чтобы начать?</summary>
+                <p>Excel 2016+ или LibreOffice Calc. Внести настройки (ставка часа, средний чек) и вести журнал потерь 28 дней — по 5–10 минут в день.</p>
+              </details>
+              <details>
+                <summary>Панель заменяет аудит?</summary>
+                <p>Нет. Панель — диагностика по вашим цифрам: показывает направление и масштаб потерь. Аудит проверяет данные, процессы и даёт ТЗ на автоматизацию — это другая глубина.</p>
+              </details>
+              <details>
+                <summary>Что с моими данными?</summary>
+                <p>Файл остаётся у вас, ничего не отправляется. Показывать панель кому-то — только ваше решение.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA / РАЗБОР ============ -->
+        <section id="razbor">
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Заполнили панель — и цифры неприятно удивили?</h2>
+                <p>Разберём вашу панель вместе: что стоит за цифрами, что чинить первым и сколько это стоит.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="btn btn--ghost" href="/audit/">Про полный аудит</a>
+              </div>
+            </div>
+            <p class="note-line reveal">Ещё инструменты: <a class="link-inline" href="/tz-kp/">разбор ТЗ и черновик КП</a> · <a class="link-inline" href="/uslugi/">все услуги</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ ФОРМА ============ -->
+        <section>
+          <div class="container">
+            <div class="lead-form reveal">
+              <div>
+                <span class="badge">Разбор панели</span>
+                <h2>Хочу разбор моей панели</h2>
+                <p class="lead-form__sub">Заполнили панель своими цифрами — оставьте заявку. Отвечу в течение рабочего дня: что видно в ваших числах и что чинить первым.</p>
+                <p class="lead-form__alt">Быстрее — сразу в Telegram: <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a> или на почту <a class="link-inline" href="mailto:vafinsaf1@gmail.com">vafinsaf1@gmail.com</a>.</p>
+              </div>
+              <form class="lead-form__form" action="https://forms.msndr.net/subscriptions/04c1aa35a21500c8b3e847ef04c42b92/form" method="post" data-lead>
+                <div class="hp" aria-hidden="true">
+                  <label>Не заполняйте это поле<input type="text" name="recipient[name]" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <input type="hidden" name="recipient[recipient_values_attributes][723030][recipient_parameter_id]" value="723030">
+                <input type="hidden" name="recipient[recipient_values_attributes][723033][recipient_parameter_id]" value="723033">
+                <input type="hidden" name="recipient[recipient_values_attributes][723032][recipient_parameter_id]" value="723032">
+                <input type="hidden" name="recipient[recipient_values_attributes][723031][recipient_parameter_id]" value="723031">
+                <div class="f-row">
+                  <label class="f-field"><span>Имя *</span><input type="text" name="recipient[recipient_values_attributes][723030][value]" placeholder="Как к вам обращаться" required></label>
+                  <label class="f-field"><span>Компания</span><input type="text" name="recipient[recipient_values_attributes][723031][value]" placeholder="Название или сфера"></label>
+                </div>
+                <div class="f-row">
+                  <label class="f-field"><span>Email *</span><input type="email" name="recipient[email]" placeholder="Куда ответить" required></label>
+                  <label class="f-field"><span>Телефон</span><input type="tel" name="recipient[recipient_values_attributes][723032][value]" placeholder="+7 ___ ___-__-__"></label>
+                </div>
+                <label class="f-field"><span>Что показала ваша панель</span><textarea name="recipient[recipient_values_attributes][723033][value]" placeholder="Например: 180 000 ₽/мес, топ-1 — потерянные заявки" rows="3"></textarea></label>
+                <label class="f-consent"><input type="checkbox" required><span>Соглашаюсь на обработку персональных данных — данные видите только вы и я, третьим лицам не передаются.</span></label>
+                <button class="btn btn--grad lead-form__btn" type="submit">Отправить заявку на разбор</button>
+                <p class="lead-form__ok" hidden>✓ Заявка отправлена — отвечу в течение рабочего дня. Не дождались? <a class="link-inline" href="mailto:vafinsaf1@gmail.com">Напишите на почту</a>.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

@@ -256,4 +256,21 @@
           draw(); /* static first frame even if rAF is throttled */
           requestAnimationFrame(tick);
         }
+
+        /* ---------- форма заявки (NotiSend) ---------- */
+        document.querySelectorAll("form[data-lead]").forEach(function (f) {
+          /* скрытый фрейм: после отправки остаёмся на странице */
+          var frame = document.createElement("iframe");
+          frame.name = "ns-lead-frame";
+          frame.style.display = "none";
+          document.body.appendChild(frame);
+          f.setAttribute("target", "ns-lead-frame");
+          f.addEventListener("submit", function () {
+            var hp = f.querySelector(".hp input");
+            if (hp && hp.value) return; /* бот: не меняем интерфейс */
+            f.classList.add("is-sent");
+            var ok = f.querySelector(".lead-form__ok");
+            if (ok) ok.hidden = false;
+          });
+        });
       })();

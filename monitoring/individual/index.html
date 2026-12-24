@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Индивидуальный присмотр за пожилым: SOS и приложение</title>
+    <meta name="description" content="Браслет с кнопкой SOS, местоположением и трендами состояния; приложение у близких, тревоги о падении и выходе из зоны. Настройка за день, обслуживание от 300 ₽/мес." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/monitoring/individual/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "name": "Индивидуальный присмотр за пожилым человеком",
+            "description": "Браслет с кнопкой SOS, местоположением и справочными трендами состояния; приложение у близких, тревоги о падении и выходе из зоны.",
+            "provider": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "areaServed": "RU",
+            "url": "https://www.vafinsaf.ru/monitoring/individual/",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.vafinsaf.ru/" },
+              { "@type": "ListItem", "position": 2, "name": "Мониторинг", "item": "https://www.vafinsaf.ru/monitoring/" },
+              { "@type": "ListItem", "position": 3, "name": "Индивидуальный присмотр", "item": "https://www.vafinsaf.ru/monitoring/individual/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/monitoring/individual/" />
+    <meta property="og:title" content="Индивидуальный присмотр за пожилым: SOS и приложение" />
+    <meta property="og:description" content="Браслет с кнопкой SOS, местоположением и трендами состояния; приложение у близких. Настройка за день." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><a href="/monitoring/">Мониторинг</a><i>/</i><span>Индивидуальный присмотр</span></div>
+            <span class="badge">Решение</span>
+            <h1>Индивидуальный присмотр за пожилым человеком — состояние и местоположение в приложении</h1>
+            <p class="page-hero__lead">Человек живёт отдельно и обслуживает себя сам, но ночь, ванна и прогулка — зоны риска. Браслет с кнопкой SOS передаёт в приложение близких: где человек, справочный тренд состояния, тревоги о резком движении и выходе из привычной зоны.</p>
+            <div class="actions" style="margin-top:22px">
+              <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20настраиваю%20индивидуальный%20присмотр%3A%20" target="_blank" rel="noopener noreferrer">Настроить присмотр</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ HERO IMAGE ============ -->
+        <section>
+          <div class="container">
+            <figure class="reveal" style="margin:0"><img src="/assets/img/monitoring/individual.jpg" alt="Приложение с картой и трендом состояния, пожилой человек с браслетом гуляет во дворе" loading="lazy" style="width:100%;border-radius:18px;display:block" /></figure>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ВИДИТЕ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Что вы видите в приложении</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <span class="doc__n">01</span>
+                <div><h3>Местоположение</h3><p>Точка на карте: дом, двор, привычный маршрут. Выход из зоны — уведомление близким.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <span class="doc__n">02</span>
+                <div><h3>Состояние — как тренд</h3><p>Пульс и SpO₂ как справочная линия за день, без диагнозов. Резкое отклонение — тревога.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <span class="doc__n">03</span>
+                <div><h3>Резкое движение и вставание</h3><p>Датчик ловит резкое движение и вставание ночью — уведомление с предложением позвонить и проверить.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.2s">
+                <span class="doc__n">04</span>
+                <div><h3>Кнопка SOS</h3><p>Одно нажатие — уведомления на телефоны близких по списку, с местом и временем.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ВХОДИТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Что входит</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>Подбор устройства</b> под человека: браслет с витальными датчиками или кулон-кнопка с GPS — разный сценарий, разный форм-фактор.</li>
+              <li><b>Настройка за день</b>: подключение, зоны (дом, двор, маршрут), список получателей уведомлений, пороги.</li>
+              <li><b>Обслуживание</b>: работа платформы и уведомлений, замена устройства при поломке, корректировка настроек по запросу.</li>
+              <li><b>Инструктаж</b> человеку и близким: как носить, заряжать и что происходит при тревоге.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ ЧЕСТО О ГРАНИЦАХ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Честно о границах</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Система не медицинское изделие: показатели — справочный тренд, не диагноз и не медицинское заключение.</li>
+              <li>Носимый датчик не гарантирует обнаружение каждого падения: он ловит резкое движение и вставание. Это помощь в контроле, а не замена сиделки и врача.</li>
+              <li>Данные о здоровье — специальная категория ПДн: согласие на обработку даёт сам человек, сервер в России, доступ — только у вас.</li>
+            </ul>
+            <p class="note-line reveal">Поэтому первый вопрос при настройке: человек в курсе и согласен носить устройство. Скрытая установка не поддерживается.</p>
+          </div>
+        </section>
+
+        <!-- ============ СТОИМОСТЬ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Стоимость — предварительная оценка</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>Комплект</b> — от 8 000 ₽ разово: устройство, SIM-карта, настройка зон и уведомлений, инструктаж.</li>
+              <li><b>Обслуживание</b> — от 300 ₽/мес: платформа, связь и уведомления, поддержка и замена устройства при поломке.</li>
+              <li>Точную стоимость комплекта назову перед заказом — она зависит от выбранного устройства и сценария.</li>
+            </ul>
+            <p class="note-line reveal">Цифры — ориентир, не оферта. Оплата обслуживания — ежемесячно, отключение — по заявлению.</p>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">05</span>
+              <h2 class="sec-title">Частые вопросы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>Чем это отличается от GPS-часов с маркетплейса за 4 000 ₽?</summary>
+                <p>Часы сами по себе — приложение производителя, данные в его облаке, настройка порогов — на вас. Я подбираю устройство под сценарий, настраиваю зоны и уведомления, отвечаю за работу и заменяю устройство при поломке. Вы платите за работающий сервис, а не за коробку.</p>
+              </details>
+              <details>
+                <summary>Что будет при пропадании интернета или разряде браслета?</summary>
+                <p>Уведомление о разряде и об отсутствии связи приходит близким заранее — устройство не молчит незаметно. Критичные сценарии обсуждаются при настройке.</p>
+              </details>
+              <details>
+                <summary>Человек против ношения устройства</summary>
+                <p>Подбирается минимальный форм-фактор — кулон вместо браслета, без экрана. Если человек против — навязывать не буду: система работает только при согласии.</p>
+              </details>
+              <details>
+                <summary>Можно ли ставить человеку с деменцией?</summary>
+                <p>Да, это один из основных сценариев: зона «дом и двор», выход из зоны — уведомление. Форм-фактор — с защитой от снятия.</p>
+              </details>
+              <details>
+                <summary>Кто получит тревогу?</summary>
+                <p>Список близких, который вы задаёте при настройке: телефоны, порядок и задержки. Меняете в любой момент по заявлению.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA + ФОРМА ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Настроить присмотр</h2>
+                <p>Опишите ситуацию — предложу устройство, состав и дату настройки.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20настраиваю%20индивидуальный%20присмотр%3A%20" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              </div>
+            </div>
+            <div class="lead-form reveal">
+              <div>
+                <span class="badge">Заявка</span>
+                <h2>Оставить заявку</h2>
+                <p class="lead-form__sub">Ситуация в две строки — вернусь с подбором устройства и стоимостью комплекта.</p>
+                <p class="lead-form__alt">Быстрее — сразу в Telegram: <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>.</p>
+              </div>
+              <form class="lead-form__form" action="https://forms.msndr.net/subscriptions/04c1aa35a21500c8b3e847ef04c42b92/form" method="post" data-lead>
+                <div class="hp" aria-hidden="true">
+                  <label>Не заполняйте это поле<input type="text" name="recipient[name]" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <input type="hidden" name="recipient[recipient_values_attributes][723030][recipient_parameter_id]" value="723030">
+                <input type="hidden" name="recipient[recipient_values_attributes][723033][recipient_parameter_id]" value="723033">
+                <input type="hidden" name="recipient[recipient_values_attributes][723032][recipient_parameter_id]" value="723032">
+                <input type="hidden" name="recipient[recipient_values_attributes][723031][recipient_parameter_id]" value="723031">
+                <div class="f-row">
+                  <label class="f-field"><span>Имя *</span><input type="text" name="recipient[recipient_values_attributes][723030][value]" placeholder="Как к вам обращаться" required></label>
+                  <label class="f-field"><span>Город</span><input type="text" name="recipient[recipient_values_attributes][723031][value]" placeholder="Где нужен присмотр"></label>
+                </div>
+                <div class="f-row">
+                  <label class="f-field"><span>Email *</span><input type="email" name="recipient[email]" placeholder="Куда ответить" required></label>
+                  <label class="f-field"><span>Телефон</span><input type="tel" name="recipient[recipient_values_attributes][723032][value]" placeholder="+7 ___ ___-__-__"></label>
+                </div>
+                <label class="f-field"><span>Ситуация</span><textarea name="recipient[recipient_values_attributes][723033][value]" placeholder="Например: мама 78 лет живёт одна, нужны кнопка SOS и уведомления мне в приложение" rows="3"></textarea></label>
+                <label class="f-consent"><input type="checkbox" required><span>Соглашаюсь на обработку персональных данных — данные видите только вы и я, третьим лицам не передаются.</span></label>
+                <button class="btn btn--grad lead-form__btn" type="submit">Отправить заявку</button>
+                <p class="lead-form__ok" hidden>✓ Заявка отправлена — отвечу в течение рабочего дня. Не дождались? <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Напишите в Telegram</a>.</p>
+              </form>
+            </div>
+            <p class="note-line reveal">Другие сценарии: <a href="/monitoring/">/monitoring/</a> · Кейс направления: <a href="/cases/monitoring-pacientov/">/cases/monitoring-pacientov/</a>.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

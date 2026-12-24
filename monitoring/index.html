@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мониторинг пациентов и проживающих — решение под задачу</title>
+    <meta name="description" content="Непрерывное наблюдение за людьми: браслеты и датчики, тревоги на пост и в приложение, журнал событий. Для больниц, пансионатов и семьи — подберу состав под задачу." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/monitoring/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "headline": "Мониторинг пациентов и проживающих",
+            "description": "Непрерывное наблюдение за людьми: браслеты и датчики, тревоги на пост и в приложение, журнал событий.",
+            "author": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "mainEntityOfPage": "https://www.vafinsaf.ru/monitoring/",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.vafinsaf.ru/" },
+              { "@type": "ListItem", "position": 2, "name": "Мониторинг", "item": "https://www.vafinsaf.ru/monitoring/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/monitoring/" />
+    <meta property="og:title" content="Мониторинг пациентов и проживающих — решение под задачу" />
+    <meta property="og:description" content="Браслеты и датчики, тревоги на пост и в приложение, журнал событий. Для больниц, пансионатов и семьи." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Мониторинг</span></div>
+            <span class="badge">Решение</span>
+            <h1>Мониторинг людей: тревоги, периметр и журнал событий</h1>
+            <p class="page-hero__lead">Браслеты и датчики собирают события, платформа показывает тревоги в вебе и приложении, журнал фиксирует время реакции. Один и тот же конвейер работает в стационаре, пансионате и дома — меняется состав под задачу.</p>
+          </div>
+        </section>
+
+        <!-- ============ ТРИ СЦЕНАРИЯ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Кому подходит</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <figure style="margin:0 0 14px"><img src="/assets/img/monitoring/bolnicy.jpg" alt="Медсестра у поста пациента с планшетом мониторинга" loading="lazy" style="width:100%;border-radius:14px;display:block" /></figure>
+                <div><h3>Больницам и стационарам</h3>
+                <p>Наблюдение между обходами: тревоги на пост медсестры и в приложение дежурного, вызов у койки, контроль периметра отделения. Пилот на 2 пациентах — 2–4 недели.</p>
+                <p><a class="link-inline" href="/monitoring/bolnicy/">Страница для больниц →</a></p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <figure style="margin:0 0 14px"><img src="/assets/img/monitoring/pansionat.jpg" alt="Проживающая пансионата с браслетом, персонал с приложением" loading="lazy" style="width:100%;border-radius:14px;display:block" /></figure>
+                <div><h3>Пансионатам и домам престарелых</h3>
+                <p>Безопасность проживания: падения и ночное вставание, выход за территорию, кнопка вызова и журнал событий с временем реакции — для разбора любой проверки.</p>
+                <p><a class="link-inline" href="/monitoring/pansionaty/">Страница для пансионатов →</a></p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <figure style="margin:0 0 14px"><img src="/assets/img/monitoring/individual.jpg" alt="Приложение с картой и трендом состояния у близкого человека" loading="lazy" style="width:100%;border-radius:14px;display:block" /></figure>
+                <div><h3>Индивидуальный присмотр</h3>
+                <p>Браслет с кнопкой SOS у пожилого человека, приложение у близких: местоположение, тренды состояния, тревога о падении или выходе из зоны. Настройка за день.</p>
+                <p><a class="link-inline" href="/monitoring/individual/">Страница о присмотре →</a></p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ КАК УСТРОЕНО ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Как это устроено</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>Носимые устройства и датчики.</b> Браслеты с пульсом, SpO₂ и кнопкой SOS, метки с контролем ношения, кнопки у койки, радары и коврики на кровать.</li>
+              <li><b>Шлюзы.</b> Собирают данные устройств и передают на сервер; проводные кнопки работают независимо от Wi-Fi.</li>
+              <li><b>Платформа.</b> Правила и пороги под задачу: тренд показателя, выход из зоны, вставание ночью, нажатие кнопки.</li>
+              <li><b>Оповещения.</b> Веб-панель на посту, уведомления в приложение на телефон дежурного, при настройке — обратный звонок. Журнал событий и времени реакции.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ ЧЕГО НЕ ДЕЛАЕМ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Чего система не делает</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Не диагностирует и не ставит заключений: показатели показываются как справочный тренд, не как медицинское заключение.</li>
+              <li>Не заменяет врача, медсестру и сертифицированный медицинский прибор: клинический замер остаётся за персоналом и поверенным оборудованием.</li>
+              <li>Не гарантирует обнаружение каждого падения: носимый датчик ловит резкое движение и вставание, пороги настраиваются под человека и место.</li>
+            </ul>
+            <p class="note-line reveal">Граница честная: система организации наблюдения, а не медицинское изделие.</p>
+          </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Подобрать состав под задачу</h2>
+                <p>Опишите объект и что нужно контролировать — предложу состав и порядок запуска.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20подбираю%20состав%20мониторинга%3A%20" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              </div>
+            </div>
+            <p class="note-line reveal">Кейс направления: <a href="/cases/monitoring-pacientov/">/cases/monitoring-pacientov/</a> · Интерактивное демо поста: <a href="/demo/hospital/">/demo/hospital/</a>.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мониторинг пациентов для больниц — тревоги на пост</title>
+    <meta name="description" content="Пост медсестры в вебе, тревоги в приложение дежурного, вызов у койки и периметр отделения. Пилот на 2 пациентах за 2–4 недели, без регистрации медизделия." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/monitoring/bolnicy/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "name": "Мониторинг пациентов в стационаре",
+            "description": "Непрерывное наблюдение за пациентами отделения: тревоги на пост медсестры и в приложение, вызов у койки, контроль периметра, журнал событий.",
+            "provider": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "areaServed": "RU",
+            "url": "https://www.vafinsaf.ru/monitoring/bolnicy/",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.vafinsaf.ru/" },
+              { "@type": "ListItem", "position": 2, "name": "Мониторинг", "item": "https://www.vafinsaf.ru/monitoring/" },
+              { "@type": "ListItem", "position": 3, "name": "Больницам", "item": "https://www.vafinsaf.ru/monitoring/bolnicy/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/monitoring/bolnicy/" />
+    <meta property="og:title" content="Мониторинг пациентов для больниц — тревоги на пост" />
+    <meta property="og:description" content="Пост медсестры в вебе, тревоги в приложение дежурного, вызов у койки и периметр отделения. Пилот за 2–4 недели." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><a href="/monitoring/">Мониторинг</a><i>/</i><span>Больницам</span></div>
+            <span class="badge">Проект в работе · стационар в Татарстане</span>
+            <h1>Мониторинг пациентов на отделении: тревоги на пост и в приложение</h1>
+            <p class="page-hero__lead">Обходы идут по графику, а состояние меняется между ними. Система передаёт события с носимых устройств и кнопок на пост медсестры и телефон дежурного — сестра идёт к пациенту по событию, а не по расписанию.</p>
+            <div class="actions" style="margin-top:22px">
+              <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20запрашиваю%20расчёт%20оснащения%20отделения%20мониторингом%20пациентов" target="_blank" rel="noopener noreferrer">Запросить расчёт оснащения</a>
+              <a class="btn btn--ghost" href="/demo/hospital/">Смотреть демо поста</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ HERO IMAGE ============ -->
+        <section>
+          <div class="container">
+            <figure class="reveal" style="margin:0"><img src="/assets/img/monitoring/bolnicy.jpg" alt="Медсестра в ночном стационаре у планшета с показателями пациента, на запястье пациента браслет" loading="lazy" style="width:100%;border-radius:18px;display:block" /></figure>
+          </div>
+        </section>
+
+        <!-- ============ ЗАДАЧА ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Задача</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Одна сестра ночью приходится на 20–30 коек: об ухудшении состояния узнают после обхода или по вызову, который пациент не смог нажать.</li>
+              <li>Падение, ночное вставание, самовольный уход из отделения — это дополнительные койко-дни, врачебная комиссия и обращения родственников.</li>
+              <li>Палатная сигнализация, если она есть, отвечает только на кнопку и не видит состояние и перемещения.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ДЕЛАЕТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Что делает система</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <span class="doc__n">01</span>
+                <div><h3>Наблюдение</h3><p>Браслет передаёт пульс, SpO₂ и температуру как справочный тренд. Отклонение или резкое изменение — тревога на пост.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <span class="doc__n">02</span>
+                <div><h3>Вызов</h3><p>Кнопка у койки и носимая кнопка с контролем «надет ли». Журнал вызовов и времени реакции.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <span class="doc__n">03</span>
+                <div><h3>Периметр</h3><p>Зоны по шлюзам: выход из отделения, вход в техническую зону, долгое отсутствие в палате. Для гериатрии, психиатрии и детских отделений.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.2s">
+                <span class="doc__n">04</span>
+                <div><h3>Пост и приложение</h3><p>Веб-панель на посту: очередь тревог, карточка пациента, история. Уведомления в приложение дежурного, при настройке — обратный звонок.</p></div>
+              </div>
+            </div>
+            <p class="note-line reveal">Тревога формулируется как задача: «Проверить пациента: пульс 118, палата 12» — решение остаётся за медработником.</p>
+          </div>
+        </section>
+
+        <!-- ============ ПОРЯДОК ВНЕДРЕНИЯ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Порядок внедрения</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="step reveal"><h3>1. Осмотр отделения</h3><p>Считаем койки, зоны и покрытие: сколько браслетов, кнопок и шлюзов нужно, что уже стоит.</p></div>
+              <div class="step reveal" style="--d:.05s"><h3>2. Пилот, 2–4 недели</h3><p>2 пациента и одно отделение: настройка порогов, обучение смены, замер времени реакции.</p></div>
+              <div class="step reveal" style="--d:.1s"><h3>3. Оснащение отделения</h3><p>Комплект на отделение, АРМ поста, регламент дежурства и обменный фонд устройств.</p></div>
+              <div class="step reveal" style="--d:.15s"><h3>4. Тираж</h3><p>Типовой состав для закупки и подключение следующих отделений без новой разработки.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ КОМУ НЕ ПОДОЙДЁТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Кому не подойдёт</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>ОРИТ и реанимация — там уже стоит сертифицированный монитор, его дублировать не нужно.</li>
+              <li>Задача «замена медицинских мониторов для диагноза» — система не медицинское изделие и не претендует на диагностику.</li>
+              <li>Отделения, где нет кому реагировать на посту: система оповещает, но не заменяет дежурного.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ СТОИМОСТЬ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">05</span>
+              <h2 class="sec-title">Стоимость — предварительная оценка</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>Пилот на 2 пациентах</b> — от 55 000 ₽: 2 браслета, 2 кнопки, узел связи, настройка и обучение.</li>
+              <li><b>Оснащение отделения 50 коек</b> — от 500 000 ₽ разово + обслуживание от 30 000 ₽/мес: браслеты, кнопки, шлюзы, АРМ поста, монтаж.</li>
+              <li>Точная смета — после осмотра отделения: состав и цены оборудования подтверждаются у поставщиков под ваш объём.</li>
+            </ul>
+            <p class="note-line reveal">Цифры — ориентир для разговора, не оферта. Обслуживание считается от полного парка устройств.</p>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">06</span>
+              <h2 class="sec-title">Частые вопросы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>Это медицинское изделие?</summary>
+                <p>Нет. Система организации наблюдения: вызов, зоны, журнал и справочные тренды. Клинический замер остаётся за сертифицированными приборами и медработником. Для задач, где нужен регистрируемый мониторинг жизненных функций, подключаемся к партнёру с регистрационным удостоверением.</p>
+              </details>
+              <details>
+                <summary>Где хранятся данные и что с персональными данными?</summary>
+                <p>Облачный контур или сервер в контуре больницы — решаем с вашей ИТ-службой. Данные о состоянии здоровья — специальная категория ПДн: для пилота минимальный набор и доступ по ролям, для постоянной работы — согласия и политика обработки.</p>
+              </details>
+              <details>
+                <summary>Что с ложными тревогами?</summary>
+                <p>Пороги настраиваются под отделение, есть правила подавления (движение, снятие устройства). Ночная смена видит очередь с приоритетами, а не поток сигналов.</p>
+              </details>
+              <details>
+                <summary>Устройства надо заряжать и протирать?</summary>
+                <p>Да, поэтому в состав входят док-станции, дезинфекция между пациентами и обменный фонд 10–15 %. Для лежачих пациентов вместо браслета — радар или коврик, который не нужно носить.</p>
+              </details>
+              <details>
+                <summary>Сможете интегрироваться с МИС?</summary>
+                <p>Возможно как отдельный этап после пилота: выгрузка событий и времени реакции. В базовый состав интеграция не входит.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA + ФОРМА ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Запросить расчёт оснащения отделения</h2>
+                <p>Опишите отделение и задачу — вернусь с составом и порядком пилота.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20запрашиваю%20расчёт%20оснащения%20отделения%20мониторингом%20пациентов" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              </div>
+            </div>
+            <div class="lead-form reveal">
+              <div>
+                <span class="badge">Заявка</span>
+                <h2>Оставить заявку</h2>
+                <p class="lead-form__sub">Койки, профиль отделения и что уже стоит — отвечу с составом и порядком запуска.</p>
+                <p class="lead-form__alt">Быстрее — сразу в Telegram: <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>.</p>
+              </div>
+              <form class="lead-form__form" action="https://forms.msndr.net/subscriptions/04c1aa35a21500c8b3e847ef04c42b92/form" method="post" data-lead>
+                <div class="hp" aria-hidden="true">
+                  <label>Не заполняйте это поле<input type="text" name="recipient[name]" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <input type="hidden" name="recipient[recipient_values_attributes][723030][recipient_parameter_id]" value="723030">
+                <input type="hidden" name="recipient[recipient_values_attributes][723033][recipient_parameter_id]" value="723033">
+                <input type="hidden" name="recipient[recipient_values_attributes][723032][recipient_parameter_id]" value="723032">
+                <input type="hidden" name="recipient[recipient_values_attributes][723031][recipient_parameter_id]" value="723031">
+                <div class="f-row">
+                  <label class="f-field"><span>Имя *</span><input type="text" name="recipient[recipient_values_attributes][723030][value]" placeholder="Как к вам обращаться" required></label>
+                  <label class="f-field"><span>Учреждение</span><input type="text" name="recipient[recipient_values_attributes][723031][value]" placeholder="Больница, отделение"></label>
+                </div>
+                <div class="f-row">
+                  <label class="f-field"><span>Email *</span><input type="email" name="recipient[email]" placeholder="Куда ответить" required></label>
+                  <label class="f-field"><span>Телефон</span><input type="tel" name="recipient[recipient_values_attributes][723032][value]" placeholder="+7 ___ ___-__-__"></label>
+                </div>
+                <label class="f-field"><span>Про отделение</span><textarea name="recipient[recipient_values_attributes][723033][value]" placeholder="Например: терапия на 50 коек, ночью одна сестра, падения и ночные вызовы" rows="3"></textarea></label>
+                <label class="f-consent"><input type="checkbox" required><span>Соглашаюсь на обработку персональных данных — данные видите только вы и я, третьим лицам не передаются.</span></label>
+                <button class="btn btn--grad lead-form__btn" type="submit">Отправить заявку</button>
+                <p class="lead-form__ok" hidden>✓ Заявка отправлена — отвечу в течение рабочего дня. Не дождались? <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Напишите в Telegram</a>.</p>
+              </form>
+            </div>
+            <p class="note-line reveal">Кейс направления: <a href="/cases/monitoring-pacientov/">/cases/monitoring-pacientov/</a> · Демо поста: <a href="/demo/hospital/">/demo/hospital/</a> · Другие сценарии: <a href="/monitoring/">/monitoring/</a>.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

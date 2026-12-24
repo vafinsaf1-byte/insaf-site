@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Комплексный аудит процесса и потерь — Инсаф Вафин</title>
+    <meta name="description" content="Найду, где компания теряет деньги: процессы, продажи и база, данные, рутина. На выходе — отчёт с потерями в рублях и ТЗ на автоматизацию. Аудит-лайт от 30 000 ₽, срок — дни, а не месяцы." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/audit/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "name": "Комплексный аудит процесса и потерь",
+            "serviceType": "Аудит бизнес-процессов, продаж и данных с расчётом потерь в рублях и подготовкой ТЗ на автоматизацию",
+            "url": "https://www.vafinsaf.ru/audit/",
+            "provider": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "areaServed": ["Россия", "Республика Татарстан"],
+            "offers": {
+              "@type": "Offer",
+              "price": "30000",
+              "priceCurrency": "RUB",
+              "description": "аудит-лайт: процессы, продажи и база, данные, потери в рублях — отчёт и план первых шагов",
+              "url": "https://www.vafinsaf.ru/audit/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Чем аудит отличается от консультации?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Консультация — разговор о том, как устроено. Аудит — документ: где теряются деньги в рублях, какие процессы ломаются, что автоматизировать первым и сколько это стоит. По нему можно сразу начинать работы." }
+              },
+              {
+                "@type": "Question",
+                "name": "Почему аудит начинается с базы и данных?",
+                "acceptedAnswer": { "@type": "Answer", "text": "У большинства компаний, с которыми я работаю, нет единой базы клиентов и учёта: данные в таблицах, чатах и головах менеджеров. Пока нет порядка в данных, автоматизация только ускоряет хаос. Поэтому первый модуль — инвентаризация данных и учёта." }
+              },
+              {
+                "@type": "Question",
+                "name": "Что нужно от нас для начала?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Три условия: доступ к данным и людям, дата презентации результата, ответственный со стороны клиента. Без них аудит растягивается и теряет смысл." }
+              },
+              {
+                "@type": "Question",
+                "name": "Вы сами внедряете после аудита?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Да, могу: по итогам аудита — ТЗ на автоматизацию и внедрение моими силами или с вашей командой. Но решение остаётся за вами: отчёт полезен и без внедрения." }
+              },
+              {
+                "@type": "Question",
+                "name": "Что если у нас сеть с кассами?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Для розницы, общепита, АЗС и аптек внутри аудита работает модуль «Сказано»: контроль касс и стандартов. Если кандидат — именно сеть, аудит сразу строится вокруг неё." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/audit/" />
+    <meta property="og:title" content="Комплексный аудит процесса и потерь — Инсаф Вафин" />
+    <meta property="og:description" content="Найду, где компания теряет деньги: процессы, продажи и база, данные, рутина. На выходе — отчёт с потерями в рублях и ТЗ на автоматизацию." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Аудит</span></div>
+            <span class="badge">Услуга</span>
+            <h1>Аудит процесса и потерь: где компания теряет деньги и что автоматизировать первым — в рублях, с планом на выходе.</h1>
+            <p class="page-hero__lead">Смотрю четыре слоя: процессы, продажи и база, данные, рутина. Считаю потери в деньгах. Отдаю отчёт с приоритетами и ТЗ на автоматизацию — по нему можно сразу начинать работы.</p>
+          </div>
+        </section>
+
+        <!-- ============ СИТУАЦИЯ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Ситуация, в которой аудит нужен</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Заявки и клиенты теряются между менеджерами, воронки нет или она «где-то в голове».</li>
+              <li>Учёт живёт в таблицах и чатах: непонятно, сколько денег приходит и куда уходит маржа.</li>
+              <li>Рутину делают вручную — отчёты, смены, счета, документооборот съедают дни.</li>
+              <li>Хочется «что-то автоматизировать», но непонятно что первым и окупится ли это вообще.</li>
+            </ul>
+            <p class="note-line reveal">Если узнали хотя бы один пункт — аудит окупается найденными потерями. Если ни один — закрывать нечего, и я так и скажу на первом разговоре.</p>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ПРОВЕРЯЮ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Четыре слоя, которые проверяю</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <span class="doc__n">01</span>
+                <div><h3>База и данные</h3><p>С чего всегда начинаю: где лежат клиенты, сделки, смены, документы. Единая база или пять таблиц и личные тетради. Кто и как вносит данные — и врут ли они.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <span class="doc__n">02</span>
+                <div><h3>Продажи</h3><p>Воронка от лида до денег: откуда приходят заявки, кто и как их обрабатывает, где отваливаются. Скрипты, прайс, повторные продажи — что работает, а что просто привычка.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <span class="doc__n">03</span>
+                <div><h3>Процессы</h3><p>Как ходит работа: заказ → исполнение → оплата → повтор. Где узкие места, что зависит от одного человека, что падает при отпуске или росте заказов.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.2s">
+                <span class="doc__n">04</span>
+                <div><h3>Потери в рублях</h3><p>Каждая находка — с денежной оценкой: сколько стоит потерянная заявка, час рутины, ошибка учёта. Приоритеты по эффекту, а не по вкусу.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО НА ВЫХОДЕ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Что вы получаете</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc reveal" style="--d:.05s">
+                <span class="doc__n">01</span>
+                <div><h3>Карта процесса «как есть»</h3><p>Реальная схема работы компании, а не та, что в регламенте. С владельцами, ролями и точками, где данные и деньги теряются.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.1s">
+                <span class="doc__n">02</span>
+                <div><h3>Реестр потерь в рублях</h3><p>Каждая находка — с источником и оценкой эффекта: потери ₽/мес, часы рутины, ошибки вниз. Видно, что чинить первым.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.15s">
+                <span class="doc__n">03</span>
+                <div><h3>ТЗ на автоматизацию</h3><p>Что автоматизируем, в каком порядке, какими средствами. Можно отдать мне, своей команде или подрядчику — документ самодостаточный.</p></div>
+              </div>
+              <div class="doc reveal" style="--d:.2s">
+                <span class="doc__n">04</span>
+                <div><h3>Презентация результатов</h3><p>Разбор с владельцем: где потери, что делаем, что осознанно не делаем. Дата презентации фиксируется до старта.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ КАК ПРОХОДИТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Как проходит</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="steps">
+              <div class="step reveal" style="--d:.05s">
+                <span class="step__n">01</span>
+                <h3>Разговор-квалификация</h3>
+                <p>30 минут: что за бизнес, где болит, есть ли данные. Сразу говорю, нужен ли аудит и какой.</p>
+              </div>
+              <div class="step reveal" style="--d:.15s">
+                <span class="step__n">02</span>
+                <h3>Инвентаризация</h3>
+                <p>Собираю базу, таблицы, доступы, интервью с исполнителями. У большинства компаний база как таковая отсутствует — это и есть первый модуль.</p>
+              </div>
+              <div class="step reveal" style="--d:.25s">
+                <span class="step__n">03</span>
+                <h3>Анализ и расчёт потерь</h3>
+                <p>Собираю карту процесса, считаю потери в рублях, формирую приоритеты и ТЗ.</p>
+              </div>
+              <div class="step reveal" style="--d:.35s">
+                <span class="step__n">04</span>
+                <h3>Презентация и решение</h3>
+                <p>В назначенную дату показываю результаты. Дальше — внедрение со мной, вашей командой или пауза: отчёт ваш.</p>
+              </div>
+            </div>
+            <p class="note-line reveal">Три условия старта: <b>доступ к данным и людям</b>, <b>дата презентации результата</b>, <b>ответственный с вашей стороны</b>. Без них аудит не беру — он растягивается и теряет смысл.</p>
+          </div>
+        </section>
+
+        <!-- ============ ТАРИФЫ ============ -->
+        <section id="price">
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">05</span>
+              <h2 class="sec-title">Тарифы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="price-grid">
+              <div class="price-card price-card--main reveal" style="--d:.05s">
+                <span class="price-card__label">Аудит-лайт</span>
+                <div class="price-card__value">30 000–40 000 ₽</div>
+                <div class="price-card__note">Основной формат: 1–2 процесса, база и продажи, потери в ₽, план первых шагов. Быстро и по делу.</div>
+              </div>
+              <div class="price-card reveal" style="--d:.15s">
+                <span class="price-card__label">Полный аудит</span>
+                <div class="price-card__value">80 000–120 000 ₽</div>
+                <div class="price-card__note">Компания целиком: все процессы, детальный расчёт потерь, дорожная карта. Беру не чаще одного в месяц.</div>
+              </div>
+              <div class="price-card reveal" style="--d:.25s">
+                <span class="price-card__label">Аудит + ТЗ + дорожная карта</span>
+                <div class="price-card__value">от 150 000 ₽</div>
+                <div class="price-card__note">Готовый пакет для старта внедрения: ТЗ на автоматизацию, приоритеты, оценка эффектов по этапам.</div>
+              </div>
+            </div>
+            <p class="note-line reveal">Первый аудит в этом формате — со скидкой за кейс: вы соглашаетесь на публикацию разбора «было → стало» с цифрами, я снижаю цену. Уточняю условия на первом разговоре.</p>
+          </div>
+        </section>
+
+        <!-- ============ ПОСЛЕ АУДИТА ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">06</span>
+              <h2 class="sec-title">После аудита</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>Внедрение.</b> ТЗ уже на руках — делаю автоматизацию сам или с вашей командой: CRM и база, рутины, «Сказано» для сетей с кассами, IoT-мониторинг на Rightech.</li>
+              <li><b>Абонемент «Отдел автоматизации на аутсорсе».</b> 10 000–15 000 ₽/мес: веду вашу автоматизацию и учёт после аудита, чтобы порядок не рассыпался.</li>
+              <li><b>Ничего.</b> Отчёт ваш, можно внедряться своими силами или позже. Давление — не мой метод.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ ЧЕГО НЕ ДЕЛАЕМ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">07</span>
+              <h2 class="sec-title">Чего не делаем</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Не продаю «автоматизацию всего»: если потери не окупают работу — говорю это прямо на первом разговоре.</li>
+              <li>Не придумываю цифры: нет данных — пишу «требует уточнения», а не вывожу красивую сумму.</li>
+              <li>Не лезу в кадровую политику: аудита про «кого уволить» не бывает.</li>
+              <li>Не тяну сроки: дата презентации фиксируется до старта и не двигается по моей вине.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ КТО ДЕЛАЕТ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">08</span>
+              <h2 class="sec-title">Кто делает аудит</h2>
+              <span class="sec-line"></span>
+            </div>
+            <p class="prose reveal">Инсаф Вафин — руководитель проектов цифровизации, 4 направления практики: IoT-внедрения (Rightech IoT Core), «Сказано» — контроль касс и стандартов для сетей, автоматизация процессов и CRM, данные с объектов. Пресейл и проектный офис — по полному флоу: обследование → ТЗ → пилот → эксплуатация. Публикации по цифровизации — в <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Telegram</a> и на <a class="link-inline" href="https://m.tenchat.ru/u/LTH8NKeg" target="_blank" rel="noopener noreferrer">TenChat</a>.</p>
+            <p class="note-line reveal">Подробнее — <a class="link-inline" href="/about/">обо мне</a> и <a class="link-inline" href="/cases/">кейсы</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">09</span>
+              <h2 class="sec-title">Вопросы и ответы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>Чем аудит отличается от консультации?</summary>
+                <p>Консультация — разговор о том, как устроено. Аудит — документ: где теряются деньги в рублях, какие процессы ломаются, что автоматизировать первым и сколько это стоит. По нему можно сразу начинать работы.</p>
+              </details>
+              <details>
+                <summary>Почему аудит начинается с базы и данных?</summary>
+                <p>У большинства компаний, с которыми я работаю, нет единой базы клиентов и учёта: данные в таблицах, чатах и головах менеджеров. Пока нет порядка в данных, автоматизация только ускоряет хаос. Поэтому первый модуль — инвентаризация данных и учёта.</p>
+              </details>
+              <details>
+                <summary>Что нужно от нас для начала?</summary>
+                <p>Три условия: доступ к данным и людям, дата презентации результата, ответственный со стороны клиента. Без них аудит растягивается и теряет смысл.</p>
+              </details>
+              <details>
+                <summary>Вы сами внедряете после аудита?</summary>
+                <p>Да, могу: по итогам аудита — ТЗ на автоматизацию и внедрение моими силами или с вашей командой. Но решение остаётся за вами: отчёт полезен и без внедрения.</p>
+              </details>
+              <details>
+                <summary>Что если у нас сеть с кассами?</summary>
+                <p>Для розницы, общепита, АЗС и аптек внутри аудита работает модуль «Сказано»: контроль касс и стандартов. Если кандидат — именно сеть, аудит сразу строится вокруг неё.</p>
+              </details>
+              <details>
+                <summary>Сколько времени это займёт у нас?</summary>
+                <p>От вас — доступы, 2–3 интервью с исполнителями и присутствие на презентации. Остальное — моя работа. Точный срок зависит от тарифа и фиксируется до старта.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Опишите ситуацию в одну строку — скажу, нужен ли аудит</h2>
+                <p>Честная квалификация до денег: если закрывать нечего, так и скажу.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="btn btn--ghost" href="mailto:vafinsaf1@gmail.com?subject=%D0%90%D1%83%D0%B4%D0%B8%D1%82">Написать на почту</a>
+              </div>
+            </div>
+            <p class="note-line reveal">Смежное: <a class="link-inline" href="/tz-kp/">разбор ТЗ и черновик КП</a> · <a class="link-inline" href="/uslugi/">все услуги</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ ФОРМА ЗАЯВКИ ============ -->
+        <section>
+          <div class="container">
+            <div class="lead-form reveal">
+              <div>
+                <span class="badge">Заявка на аудит</span>
+                <h2>Оставить заявку</h2>
+                <p class="lead-form__sub">Опишите, как устроена работа и где болит — отвечу в течение рабочего дня с оценкой: нужен ли аудит и какой тариф.</p>
+                <p class="lead-form__alt">Быстрее — сразу в Telegram: <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a> или на почту <a class="link-inline" href="mailto:vafinsaf1@gmail.com">vafinsaf1@gmail.com</a>.</p>
+              </div>
+              <form class="lead-form__form" action="https://forms.msndr.net/subscriptions/04c1aa35a21500c8b3e847ef04c42b92/form" method="post" data-lead>
+                <div class="hp" aria-hidden="true">
+                  <label>Не заполняйте это поле<input type="text" name="recipient[name]" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <input type="hidden" name="recipient[recipient_values_attributes][723030][recipient_parameter_id]" value="723030">
+                <input type="hidden" name="recipient[recipient_values_attributes][723033][recipient_parameter_id]" value="723033">
+                <input type="hidden" name="recipient[recipient_values_attributes][723032][recipient_parameter_id]" value="723032">
+                <input type="hidden" name="recipient[recipient_values_attributes][723031][recipient_parameter_id]" value="723031">
+                <div class="f-row">
+                  <label class="f-field"><span>Имя *</span><input type="text" name="recipient[recipient_values_attributes][723030][value]" placeholder="Как к вам обращаться" required></label>
+                  <label class="f-field"><span>Компания</span><input type="text" name="recipient[recipient_values_attributes][723031][value]" placeholder="Название или сфера"></label>
+                </div>
+                <div class="f-row">
+                  <label class="f-field"><span>Email *</span><input type="email" name="recipient[email]" placeholder="Куда ответить" required></label>
+                  <label class="f-field"><span>Телефон</span><input type="tel" name="recipient[recipient_values_attributes][723032][value]" placeholder="+7 ___ ___-__-__"></label>
+                </div>
+                <label class="f-field"><span>Что болит</span><textarea name="recipient[recipient_values_attributes][723033][value]" placeholder="Например: заявки теряются между менеджерами, учёт в таблицах, не видно, где уходим в минус" rows="3"></textarea></label>
+                <label class="f-consent"><input type="checkbox" required><span>Соглашаюсь на обработку персональных данных — данные видите только вы и я, третьим лицам не передаются.</span></label>
+                <button class="btn btn--grad lead-form__btn" type="submit">Отправить заявку</button>
+                <p class="lead-form__ok" hidden>✓ Заявка отправлена — отвечу в течение рабочего дня. Не дождались? <a class="link-inline" href="mailto:vafinsaf1@gmail.com">Напишите на почту</a>.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

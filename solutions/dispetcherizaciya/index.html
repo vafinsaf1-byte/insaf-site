@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Диспетчеризация инженерных систем на Rightech IoT Core</title>
+    <meta name="description" content="ИТП, котельные, насосные и вентсистемы в одном окне дежурного: телеметрия, пороги и события, оповещения, журнал реакций. Решение на Rightech IoT Core." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/solutions/dispetcherizaciya/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Диспетчеризация инженерных систем: телеметрия, пороги, оповещения, журнал",
+            "description": "ИТП, котельные, насосные и вентсистемы в одном окне дежурного: телеметрия, пороги и события, оповещения, журнал реакций. Решение на Rightech IoT Core.",
+            "author": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "mainEntityOfPage": "https://www.vafinsaf.ru/solutions/dispetcherizaciya/",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.vafinsaf.ru/" },
+              { "@type": "ListItem", "position": 2, "name": "Диспетчеризация", "item": "https://www.vafinsaf.ru/solutions/dispetcherizaciya/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/solutions/dispetcherizaciya/" />
+    <meta property="og:title" content="Диспетчеризация инженерных систем на Rightech IoT Core" />
+    <meta property="og:description" content="ИТП, котельные, насосные и вентсистемы в одном окне дежурного: телеметрия, пороги и события, оповещения, журнал реакций. Решение на Rightech IoT Core." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Диспетчеризация</span></div>
+            <span class="badge">Решение</span>
+            <h1>Диспетчеризация инженерных систем: телеметрия, пороги, оповещения, журнал</h1>
+            <p class="page-hero__lead">Разрозненные системы объекта — в одном окне дежурного. На платформе <b>Rightech IoT Core</b> — в реестре российского ПО.</p>
+          </div>
+        </section>
+
+        <!-- ============ ЗАДАЧИ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Задачи, которые решает</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Что происходит с системами объекта прямо сейчас — без обхода и звонков.</li>
+              <li>Отклонение параметра: кто узнал, когда, и что сделал.</li>
+              <li>Реакция дежурных смен — с записью времени, а не «по памяти».</li>
+              <li>Отчёт по объекту и сменам для руководителя.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ КАК ВЫГЛЯДИТ РЕШЕНИЕ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Как выглядит решение</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="steps">
+              <div class="step reveal" style="--d:.05s">
+                <span class="step__n">01</span>
+                <h3>Оборудование объекта</h3>
+                <p>Контроллеры, счётчики, датчики — подключаю то, что уже стоит: платформа без ограничений по производителям.</p>
+              </div>
+              <div class="step reveal" style="--d:.1s">
+                <span class="step__n">02</span>
+                <h3>Сбор в платформу</h3>
+                <p>Телеметрия со всех систем приходит в Rightech IoT Core.</p>
+              </div>
+              <div class="step reveal" style="--d:.15s">
+                <span class="step__n">03</span>
+                <h3>Пороги и события</h3>
+                <p>Норма и отклонение по каждому параметру, событие фиксируется в журнале.</p>
+              </div>
+              <div class="step reveal" style="--d:.2s">
+                <span class="step__n">04</span>
+                <h3>Оповещения</h3>
+                <p>Дежурному — в канал, почту или приложение: что случилось и где.</p>
+              </div>
+              <div class="step reveal" style="--d:.25s">
+                <span class="step__n">05</span>
+                <h3>Журнал и отчёты</h3>
+                <p>Реакции по сменам и отчёт по объекту — без ручных таблиц.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ДЛЯ КОГО ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Для кого</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>ИТП и котельные.</li>
+              <li>Насосные станции и системы водоснабжения.</li>
+              <li>Вентиляция и кондиционирование.</li>
+              <li>Распределённые объекты: несколько площадок в одном окне.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ВХОДИТ В РАБОТУ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Что входит в работу</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Обследование объекта: карта точек контроля и лист объёма до счёта.</li>
+              <li>Подключение оборудования к платформе и проверка данных.</li>
+              <li>Сценарии событий: пороги, получатели, эскалация, если дежурный не отреагировал.</li>
+              <li>Приёмка с критериями успеха и обучение дежурных.</li>
+            </ul>
+            <p class="note-line reveal">Оборудование подбираю и поставляю под задачу, внедряю с командой Rightech. Порядок: обследование → лист объёма → счёт.</p>
+          </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Опишите, какие системы на объекте, — скажу, что получится диспетчеризировать</h2>
+                <p>Отвечу с планом обследования: что подключаем, что видим на выходе, сколько это стоит.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf?text=Здравствуйте%2C%20нужна%20диспетчеризация%3A%20" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="btn btn--ghost" href="mailto:vafinsaf1@gmail.com?subject=%D0%94%D0%B8%D1%81%D0%BF%D0%B5%D1%82%D1%87%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F">Написать на почту</a>
+              </div>
+            </div>
+            <p class="note-line reveal">Микроклимат и холодовая цепь: <a href="/solutions/microclimate/">/solutions/microclimate/</a> · Транспорт и доставка: <a href="/solutions/transport/">/solutions/transport/</a> · Услуги: <a href="/uslugi/">/uslugi/</a>.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

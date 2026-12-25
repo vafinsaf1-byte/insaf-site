@@ -1,4 +1,40 @@
+# Поисковые роботы
 User-agent: *
+Allow: /
+
+# ИИ-ассистенты: поисковые и обучающие боты — явное разрешение
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Генеративные ответы Яндекса (Алиса/Нейро) — игнорирует User-agent: *
+User-agent: YandexAdditional
 Allow: /
 
 Sitemap: https://www.vafinsaf.ru/sitemap.xml

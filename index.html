@@ -1385,7 +1385,11 @@
         /* active section highlight */
         var links = [].slice.call(document.querySelectorAll(".nav__links a"));
         var sections = links
-          .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+          .map(function (a) {
+            var href = a.getAttribute("href");
+            if (!href || href.charAt(0) !== "#") return null;
+            return document.querySelector(href);
+          })
           .filter(Boolean);
         if ("IntersectionObserver" in window && sections.length) {
           var secObs = new IntersectionObserver(function (entries) {

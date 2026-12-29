@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сколько стоит не отвечать на тендеры: расчёт потерь на цифрах — Инсаф Вафин</title>
+    <meta name="description" content="Формула потерь от проигранных закупок и пример: 12 тендеров в год, маржа 20%, win-rate 8% вместо 25% — 800 000 ₽ упущенной маржи за год. Как посчитать на своих числах и что делать с результатом." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Инсаф Вафин" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="canonical" href="https://www.vafinsaf.ru/tender-poteri/" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2330e3c3'/%3E%3Cstop offset='1' stop-color='%232f7cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EIV%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script>try { var t = localStorage.getItem("vfr-theme") || "light"; if (t !== "dark") t = "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Сколько стоит не отвечать на тендеры: расчёт потерь на цифрах",
+            "description": "Формула годовых потерь от слабой работы с закупками и пример расчёта: упущенная маржа при win-rate 8% вместо 25%.",
+            "author": { "@type": "Person", "name": "Инсаф Вафин", "url": "https://www.vafinsaf.ru/" },
+            "datePublished": "2026-12-29",
+            "dateModified": "2026-12-29",
+            "url": "https://www.vafinsaf.ru/tender-poteri/",
+            "mainEntityOfPage": "https://www.vafinsaf.ru/tender-poteri/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Как посчитать потери от проигранных тендеров для нашей компании?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Нужны четыре числа: сколько закупок в год вы проходите, средний размер закупки, сколько из них выигрываете сейчас и маржа. Разница между текущей долей выигрыша и реалистичной даёт упущенную маржу: количество упущенных закупок × средний чек × маржа." }
+              },
+              {
+                "@type": "Question",
+                "name": "Почему компании проигрывают закупки, которые могли выиграть?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Типовые причины: требование ТЗ пропущено или понято неверно, КП не отвечает структуре и языку заказчика, сроки и обеспечение не учтены, решение участвовать принято без оценки конкуренции. По открытой карточке ЕИС часть из этого видно до подачи заявки." }
+              },
+              {
+                "@type": "Question",
+                "name": "Сколько стоит разбор ТЗ и подготовка КП?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Пилот — 30 000 ₽ за 2 документа: реестр требований с цитатами и страницами, ловушки закупки, вопросы заказчику и черновик КП к следующему рабочему дню. Один круг правок бесплатно." }
+              },
+              {
+                "@type": "Question",
+                "name": "Разбор ТЗ гарантирует выигрыш тендера?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Нет, гарантий в закупках не бывает. Разбор повышает вероятность выигрыша и, что важнее, отсекает закупки, в которые не стоит идти: цена ошибки видна до подачи заявки." }
+              },
+              {
+                "@type": "Question",
+                "name": "Где взять цифры для расчёта, если учёта нет?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Минимум — из своей статистики участия в закупках за год: карточки ЕИС, письма, календарь. Если учёта нет совсем, с этого и начинается работа: сначала панель потерь или аудит процесса, потом расчёт по закупкам." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vafinsaf.ru/tender-poteri/" />
+    <meta property="og:title" content="Сколько стоит не отвечать на тендеры: расчёт потерь на цифрах — Инсаф Вафин" />
+    <meta property="og:description" content="Формула потерь от проигранных закупок и пример: 12 тендеров, маржа 20%, win-rate 8% вместо 25% — 800 000 ₽ упущенной маржи за год." />
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(109049252, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/109049252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika -->
+  </head>
+  <body>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="orb orb--3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav" id="nav">
+        <div class="nav__inner">
+          <a class="nav__logo" href="/">vafinsaf<em>.ru</em></a>
+          <nav class="nav__links" aria-label="Разделы сайта">
+            <a href="/monitoring/">Мониторинг</a>
+            <a href="/cases/">Кейсы</a>
+            <a href="/uslugi/">Услуги</a>
+            <a href="/about/">Обо мне</a>
+            <a href="/contacts/">Контакты</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+          <a class="nav__cta" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a>
+          <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div class="container">
+            <div class="crumbs"><a href="/">Главная</a><i>/</i><span>Потери на тендерах</span></div>
+            <span class="badge">Расчёт</span>
+            <h1>Сколько стоит не отвечать на тендеры: считаем потери на своих цифрах, а не на ощущениях.</h1>
+            <p class="page-hero__lead">Короткий ответ: потери считаются одной формулой — разница между реальным и достижимым выигрышем закупок, умноженная на средний чек и маржу. В примере ниже это 800 000 ₽ недополученной маржи за год. Ваши числа подставьте сами — формула простая, честная и не требует «средней температуры по рынку».</p>
+            <p class="note-line">Обновлено 29.12.2026. Все суммы в примере — условные допущения для наглядности, не обещания результата.</p>
+          </div>
+        </section>
+
+        <!-- ============ СИТУАЦИЯ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">01</span>
+              <h2 class="sec-title">Почему закупки проигрываются «на ровном месте»</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li><b>ТЗ прочитано по диагонали.</b> Одно пропущенное требование — и заявка отклонена на формальном этапе, до оценки качества.</li>
+              <li><b>КП написано «про нас», а не про требования.</b> Заказчик сверяет заявки с ТЗ пункт за пунктом; красивый текст без соответствия — минус на первом проходе.</li>
+              <li><b>Решение участвовать принято без оценки.</b> Не посмотрели конкуренцию, обеспечение, санкции и прошлые закупки заказчика — потратили день на заявке в заведомо пустую.</li>
+              <li><b>Сроки и обеспечение поймали в последний момент.</b> Заявка собрана за ночь, документы не успели, обеспечение не подготовили.</li>
+            </ul>
+            <p class="note-line reveal">Для каждой закупки эти ловушки видны до подачи: открытая карточка на ЕИС, инструкция заказчика, проекты прошлых контрактов. Пример — <a class="link-inline" href="/cases/razbor-midio-zhkh/">разбор закупки АИС «МИДИО ЖКХ»</a>: по открытой карточке видно начальную цену 27,7 млн ₽, итоговый договор 22,26 млн ₽, три заявки и обеспечение 5%.</p>
+          </div>
+        </section>
+
+        <!-- ============ ФОРМУЛА ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">02</span>
+              <h2 class="sec-title">Формула потерь</h2>
+              <span class="sec-line"></span>
+            </div>
+            <p class="prose reveal">Годовые потери считаются как разница между маржой, которую компания <b>могла бы</b> зарабатывать при нормальном разборе закупок, и маржой, которую она зарабатывает <b>сейчас</b>:</p>
+            <div class="doc reveal" style="max-width:760px">
+              <span class="doc__n">₽</span>
+              <div>
+                <h3 class="mono" style="font-family:'JetBrains Mono',monospace;font-size:15px">Потери/год = (W<sub>реал</sub> − W<sub>сейчас</sub>) × N × Чек × Маржа</h3>
+                <p style="margin-top:10px">N — закупок в год, где вы участвуете. W — доля выигрышей (сейчас и реалистичная). Чек — средний размер закупки. Маржа — доля денег, которая остаётся вам.</p>
+              </div>
+            </div>
+            <p class="note-line reveal">Вторая составляющая — рутина: каждая заявка без системы съедает день-два сотрудника. Её тоже можно посчитать: часы × ставка × количество заявок. Часто она сопоставима с первой.</p>
+          </div>
+        </section>
+
+        <!-- ============ ПРИМЕР ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">03</span>
+              <h2 class="sec-title">Пример расчёта</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="price-grid reveal">
+              <div class="price-card">
+                <span class="price-card__label">Входные допущения</span>
+                <div class="price-card__value" style="font-size:22px">12 закупок / год</div>
+                <div class="price-card__note">Средний чек 2 млн ₽, маржа 20%. Выигрываете сейчас 1 из 12 (≈8%). При нормальном разборе ТЗ и КП реалистично 3 из 12 (25%).</div>
+              </div>
+              <div class="price-card price-card--main">
+                <span class="price-card__label">Упущенная маржа</span>
+                <div class="price-card__value">800 000 ₽ / год</div>
+                <div class="price-card__note">(25% − 8%) × 12 закупок × 2 млн ₽ × 20% маржи = 2 упущенные закупки × 400 000 ₽ маржи.</div>
+              </div>
+              <div class="price-card">
+                <span class="price-card__label">Стоимость разборов</span>
+                <div class="price-card__value">90–120 тыс. ₽ / год</div>
+                <div class="price-card__note">Если разбирать только отобранные закупки: 3–4 разбора в год по пилотной цене 30 000 ₽. Против 800 000 ₽ упущенной маржи.</div>
+              </div>
+            </div>
+            <p class="note-line reveal">Это пример с условными числами, а не обещание. Ваша математика может быть другой: при марже 10% или чеке 300 000 ₽ цифры другие — но пропорция «стоимость разбора против упущенной маржи» обычно сохраняется. Подставьте свои четыре числа и посчитайте честно.</p>
+          </div>
+        </section>
+
+        <!-- ============ ЧТО ДЕЛАТЬ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">04</span>
+              <h2 class="sec-title">Что делать с результатом расчёта</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="steps">
+              <div class="step reveal" style="--d:.05s">
+                <span class="step__n">01</span>
+                <h3>Отобрать закупки</h3>
+                <p>По открытой карточке ЕИС: конкуренция, цены прошлых контрактов, обеспечение. Отсекаем те, в которые идти не стоит — это тоже экономия.</p>
+              </div>
+              <div class="step reveal" style="--d:.15s">
+                <span class="step__n">02</span>
+                <h3>Разобрать ТЗ</h3>
+                <p>Реестр требований с цитатами и страницами, ловушки закупки, вопросы заказчику. Решение «участвуем / не участвуем» — на документе, а не на ощущении.</p>
+              </div>
+              <div class="step reveal" style="--d:.25s">
+                <span class="step__n">03</span>
+                <h3>Подготовить КП под требования</h3>
+                <p>Черновик КП в структуре и языке заказчика — каждый раздел отвечает на пункт ТЗ. Пилот — 30 000 ₽, черновик к следующему рабочему дню.</p>
+              </div>
+              <div class="step reveal" style="--d:.35s">
+                <span class="step__n">04</span>
+                <h3>Собрать статистику</h3>
+                <p>После каждой закупки — исход и причина. Через 3–4 закупки видно, где вы проигрываете на самом деле, и формула считается на живых данных.</p>
+              </div>
+            </div>
+            <p class="note-line reveal">Подробно о двух услугах: <a class="link-inline" href="/tz-kp/">подготовка КП по ТЗ за день</a> · <a class="link-inline" href="/tendery/">ответ на тендер и подготовка ТКП</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ КОГДА ЭТО НЕ НАДО ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">05</span>
+              <h2 class="sec-title">Когда считать не нужно</h2>
+              <span class="sec-line"></span>
+            </div>
+            <ul class="lines reveal">
+              <li>Вы участвуете в 1–2 закупках в год, и каждая — фундаментальная: разбор нужен каждой, вопрос только «кто его делает».</li>
+              <li>Выигрываете большинство заявок, в которые подаётесь — значит, разбор и так работает, просто его делает ваш закупщик.</li>
+              <li>Закупки для вас — это «попробуем, вдруг повезёт» без доступа к базе и статистике. Тогда первый шаг — не тендеры, а <a class="link-inline" href="/audit/">порядок в данных</a>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section>
+          <div class="container">
+            <div class="sec-head reveal">
+              <span class="sec-num">06</span>
+              <h2 class="sec-title">Вопросы и ответы</h2>
+              <span class="sec-line"></span>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>Как посчитать потери для нашей компании?</summary>
+                <p>Четыре числа: закупок в год, средний чек, доля выигрышей сейчас, маржа. Разница между текущей и реалистичной долей выигрыша × чек × маржа — и есть упущенная маржа. Могу посчитать с вами на первом разговоре: обычно занимает 15 минут.</p>
+              </details>
+              <details>
+                <summary>Почему компании проигрывают закупки, которые могли выиграть?</summary>
+                <p>Типовые причины: требование ТЗ пропущено или понято неверно, КП не отвечает структуре и языку заказчика, сроки и обеспечение не учтены, решение участвовать принято без оценки конкуренции. По открытой карточке ЕИС часть из этого видна до подачи.</p>
+              </details>
+              <details>
+                <summary>Сколько стоит разбор ТЗ и подготовка КП?</summary>
+                <p>Пилот — 30 000 ₽ за 2 документа: реестр требований с цитатами и страницами, ловушки закупки, вопросы заказчику и черновик КП к следующему рабочему дню. Один круг правок бесплатно.</p>
+              </details>
+              <details>
+                <summary>Разбор ТЗ гарантирует выигрыш?</summary>
+                <p>Нет, гарантий в закупках не бывает. Разбор повышает вероятность выигрыша и, что важнее, отсекает закупки, в которые не стоит идти: цена ошибки видна до подачи заявки, а не после.</p>
+              </details>
+              <details>
+                <summary>Где взять цифры, если учёта участия нет?</summary>
+                <p>Минимум — своя статистика за год: карточки ЕИС, письма, календарь заявок. Если учёта нет совсем — начинается работа с этого: <a class="link-inline" href="/panel-poter/">панель потерь</a> или аудит процесса, а расчёт по закупкам делается после.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section>
+          <div class="container">
+            <div class="cta-band reveal">
+              <div>
+                <h2>Подставим ваши числа и посчитаем честно</h2>
+                <p>Пришлите четыре цифры (закупки, чек, win-rate, маржа) — верну расчёт и скажу, есть ли смысл тратить бюджет на разборы.</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn--grad" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="btn btn--ghost" href="mailto:vafinsaf1@gmail.com?subject=%D0%A0%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8C%20%D0%BD%D0%B0%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%B0%D1%85">Написать на почту</a>
+              </div>
+            </div>
+            <p class="note-line reveal">Смежное: <a class="link-inline" href="/tender-ili-pryamoy/">тендер или прямой заказ: когда нужен консультант</a> · <a class="link-inline" href="/tz-kp/">подготовка КП по ТЗ за день</a> · <a class="link-inline" href="/uslugi/">все услуги</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ ФОРМА ЗАЯВКИ ============ -->
+        <section>
+          <div class="container">
+            <div class="lead-form reveal" id="zayavka">
+              <div>
+                <span class="badge">Расчёт потерь</span>
+                <h2>Оставить заявку</h2>
+                <p class="lead-form__sub">Напишите сферу и сколько закупок в год — отвечу в течение рабочего дня с оценкой, что считать и как.</p>
+                <p class="lead-form__alt">Быстрее — сразу в Telegram: <a class="link-inline" href="https://t.me/vafinsaf" target="_blank" rel="noopener noreferrer">t.me/vafinsaf</a> или на почту <a class="link-inline" href="mailto:vafinsaf1@gmail.com">vafinsaf1@gmail.com</a>.</p>
+              </div>
+              <form class="lead-form__form" action="https://forms.msndr.net/subscriptions/04c1aa35a21500c8b3e847ef04c42b92/form" method="post" data-lead>
+                <div class="hp" aria-hidden="true">
+                  <label>Не заполняйте это поле<input type="text" name="recipient[name]" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <input type="hidden" name="recipient[recipient_values_attributes][723030][recipient_parameter_id]" value="723030">
+                <input type="hidden" name="recipient[recipient_values_attributes][723033][recipient_parameter_id]" value="723033">
+                <input type="hidden" name="recipient[recipient_values_attributes][723032][recipient_parameter_id]" value="723032">
+                <input type="hidden" name="recipient[recipient_values_attributes][723031][recipient_parameter_id]" value="723031">
+                <div class="f-row">
+                  <label class="f-field"><span>Имя *</span><input type="text" name="recipient[recipient_values_attributes][723030][value]" placeholder="Как к вам обращаться" required></label>
+                  <label class="f-field"><span>Компания</span><input type="text" name="recipient[recipient_values_attributes][723031][value]" placeholder="Название или сфера"></label>
+                </div>
+                <div class="f-row">
+                  <label class="f-field"><span>Email *</span><input type="email" name="recipient[email]" placeholder="Куда ответить" required></label>
+                  <label class="f-field"><span>Телефон</span><input type="tel" name="recipient[recipient_values_attributes][723032][value]" placeholder="+7 ___ ___-__-__"></label>
+                </div>
+                <label class="f-field"><span>Про закупки</span><textarea name="recipient[recipient_values_attributes][723033][value]" placeholder="Например: участвуем в 10–15 закупках в год, выигрываем одну — хотим понять, где теряем" rows="3"></textarea></label>
+                <label class="f-consent"><input type="checkbox" required><span>Соглашаюсь на обработку персональных данных — данные видите только вы и я, третьим лицам не передаются.</span></label>
+                <button class="btn btn--grad lead-form__btn" type="submit">Отправить заявку</button>
+                <p class="lead-form__ok" hidden>✓ Заявка отправлена — отвечу в течение рабочего дня. Не дождались? <a class="link-inline" href="mailto:vafinsaf1@gmail.com">Напишите на почту</a>.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <span><b>Инсаф Вафин</b> · vafinsaf.ru</span>
+          <span>© 2026 · Инсаф Вафин · vafinsaf.ru</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>

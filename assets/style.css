@@ -135,14 +135,11 @@
         align-items: center;
         gap: 20px;
       }
-      .nav__logo {
-        font-family: var(--mono);
-        font-weight: 600;
-        font-size: 15px;
-        letter-spacing: .04em;
-        white-space: nowrap;
-      }
-      .nav__logo em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .nav__logo { display: inline-flex; align-items: center; white-space: nowrap; }
+      .nav__logo-img { display: block; height: 32px; width: auto; border-radius: 9px; }
+      .nav__logo-img--dark { display: none; }
+      [data-theme="dark"] .nav__logo-img--light { display: none; }
+      [data-theme="dark"] .nav__logo-img--dark { display: block; }
       .nav__links {
         display: flex;
         gap: 4px;

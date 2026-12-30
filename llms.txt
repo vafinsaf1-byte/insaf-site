@@ -34,10 +34,7 @@
 
 ## Мониторинг: пациенты, пожилые, персонал
 
-- [Мониторинг: решение под задачу](https://www.vafinsaf.ru/monitoring/): кнопки SOS, датчики падения, вызов персонала, тревоги на пост и в приложение, журнал событий.
-- [Для больниц и стационаров](https://www.vafinsaf.ru/monitoring/bolnicy/)
-- [Для пансионатов](https://www.vafinsaf.ru/monitoring/pansionaty/)
-- [Для дома и семьи](https://www.vafinsaf.ru/monitoring/individual/)
+- Мониторинг пациентов и пожилых: https://health.vafinsaf.ru/ (стационары, пансионаты, часы для близких)
 - [Персонал на опасном объекте](https://www.vafinsaf.ru/monitoring/personal/): метки с SOS и датчиком падения, опасные зоны и периметр, учёт при эвакуации, журнал времени реакции
 
 ## О себе

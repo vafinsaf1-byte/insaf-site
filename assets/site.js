@@ -257,20 +257,85 @@
           requestAnimationFrame(tick);
         }
 
-        /* ---------- форма заявки (NotiSend) ---------- */
+        /* ---------- цели Метрики (109049252) ---------- */
+        var metrikaGoal = function (name) {
+          if (typeof window.ym !== "function") return;
+          try { window.ym(109049252, "reachGoal", name); } catch (e) {}
+        };
+        document.addEventListener(
+          "click",
+          function (e) {
+            var t = e.target;
+            var a = t && t.closest ? t.closest("a[href]") : null;
+            if (!a) return;
+            var href = a.getAttribute("href") || "";
+            if (href.indexOf("tel:") === 0) metrikaGoal("phone_click");
+            if (href.indexOf("t.me/") !== -1) metrikaGoal("telegram_click");
+            if (href.indexOf("max.ru") !== -1) metrikaGoal("max_click");
+          },
+          true
+        );
+
+        /* ---------- форма заявки: приём на своём сервере ---------- */
+        var LEAD_API = "https://check.vafinsaf.ru/api/lead";
         document.querySelectorAll("form[data-lead]").forEach(function (f) {
-          /* скрытый фрейм: после отправки остаёмся на странице */
-          var frame = document.createElement("iframe");
-          frame.name = "ns-lead-frame";
-          frame.style.display = "none";
-          document.body.appendChild(frame);
-          f.setAttribute("target", "ns-lead-frame");
-          f.addEventListener("submit", function () {
-            var hp = f.querySelector(".hp input");
-            if (hp && hp.value) return; /* бот: не меняем интерфейс */
-            f.classList.add("is-sent");
-            var ok = f.querySelector(".lead-form__ok");
-            if (ok) ok.hidden = false;
+          var ok = f.querySelector(".lead-form__ok");
+          var okHTML = ok ? ok.innerHTML : "";
+          var field = function (name) {
+            var el = f.querySelector('[name="' + name + '"]');
+            return el ? el.value.trim() : "";
+          };
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var payload = {
+              site: "www",
+              name: field("recipient[recipient_values_attributes][723030][value]"),
+              email: field("recipient[email]"),
+              phone: field("recipient[recipient_values_attributes][723032][value]"),
+              company: field("recipient[recipient_values_attributes][723031][value]"),
+              message: field("recipient[recipient_values_attributes][723033][value]"),
+              hp: field("recipient[name]"),
+              hp2: field("company_site")
+            };
+            if (payload.hp || payload.hp2) return; /* бот: молча */
+            var btn = f.querySelector('[type="submit"]');
+            var settled = false;
+            if (btn) btn.disabled = true;
+            /* после прошлой ошибки возвращаем исходное сообщение */
+            if (ok) {
+              ok.classList.remove("lead-form__ok--err");
+              ok.hidden = true;
+              ok.innerHTML = okHTML;
+            }
+            var settle = function (good) {
+              if (settled) return;
+              settled = true;
+              if (!good && btn) btn.disabled = false;
+              if (good) {
+                f.classList.add("is-sent");
+                metrikaGoal("lead_form_sent");
+              }
+              if (ok) {
+                ok.hidden = false;
+                if (!good) {
+                  ok.classList.add("lead-form__ok--err");
+                  ok.innerHTML =
+                    'Не получилось отправить. Напишите сразу на почту <a class="link-inline" href="mailto:vafinsaf1@gmail.com">vafinsaf1@gmail.com</a> или позвоните: <a class="link-inline" href="tel:+79196866816">+7 919 686-68-16</a>.';
+                }
+              }
+            };
+            var timer = setTimeout(function () { settle(false); }, 12000);
+            fetch(LEAD_API, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify(payload)
+            }).then(function (r) {
+              clearTimeout(timer);
+              settle(r.ok);
+            }).catch(function () {
+              clearTimeout(timer);
+              settle(false);
+            });
           });
         });
       })();

@@ -715,7 +715,7 @@
         color: var(--dim);
         margin-bottom: 4px;
       }
-      .contact__value { font-size: 15.5px; font-weight: 700; word-break: break-all; }
+      .contact__value { font-size: 15.5px; font-weight: 700; overflow-wrap: anywhere; }
       .social {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -785,6 +785,7 @@
         .dir-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 26px; }
         .projects { grid-template-columns: 1fr 1fr; }
         .numbers { grid-template-columns: 1fr 1fr; }
+        .contacts { grid-template-columns: 1fr 1fr; }
         .science { grid-template-columns: 1fr; }
         .nav__links { display: none; }
         .theme-toggle { margin-left: auto; }
@@ -817,7 +818,7 @@
         .hero__photo-tag { left: 8px; }
         .container { padding: 0 18px; }
         .nav__inner { padding: 0 18px; gap: 8px; }
-        .nav__cta { font-size: 12px; padding: 8px 12px; }
+        .nav__cta { display: none; }
         .tabs {
           display: grid;
           grid-template-columns: 1fr 1fr;
